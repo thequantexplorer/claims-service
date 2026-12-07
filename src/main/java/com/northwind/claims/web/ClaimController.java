@@ -38,4 +38,11 @@ public class ClaimController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         return Map.of("claim", claim, "payableCents", CoverageCalculator.payableCents(claim, policy));
     }
+
+    @GetMapping("/{id}/status")
+    public Map<String, Object> status(@PathVariable String id) {
+        Claim claim = claims.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        return Map.of("id", claim.getId(), "status", claim.getStatus());
+    }
 }
